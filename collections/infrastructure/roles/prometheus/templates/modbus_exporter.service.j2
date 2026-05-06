@@ -1,0 +1,36 @@
+[Unit]
+Description=Prometheus Modbus Exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=modbus_exporter
+Group=modbus_exporter
+EnviromentFile=/etc/sysconfig/modbus_exporter
+ExecStart?/usr/bin/modbus_exporter $MODBUS_EXPORTER_OPTS
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target
+[Unit]
+Description=Prometheus Modbus Exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=modbus_exporter
+Group=modbus_exporter
+{% if prometheus_server_modbus_exporter_env_style == 'sysconfig' %}
+EnvironmentFile=/etc/sysconfig/modbus_exporter
+{% elif prometheus_server_modbus_exporter_env_style == 'default' %}
+EnvironmentFile=/etc/default/modbus_exporter
+{% endif %}
+ExecStart=/usr/bin/modbus_exporter $MODBUS_EXPORTER_OPTS
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

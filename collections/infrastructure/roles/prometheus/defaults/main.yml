@@ -52,6 +52,9 @@ prometheus_server_snmp_exporter_launch_parameters: |
 prometheus_server_modbus_exporter_launch_parameters: |
   --config.file=/etc/modbus_exporter/modbus.yml
 
+# "sysconfig" for RHEL or "default"
+prometheus_server_modbus_exporter_env_style: "sysconfig"
+
 
 prometheus_server_configuration_global:
   scrape_interval: 1m
